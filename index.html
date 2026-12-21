@@ -7,6 +7,86 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Nom Prénom | Groupe | N=14 | NOM3=BOU -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bureau d'études</title>
+</head>
+<body>
 
+<h2>Recherche d'un essai</h2>
+
+<form action="recherche.php" method="get">
+
+<label for="recherche">Recherche :</label>
+<input type="search" id="recherche" name="q"><br>
+
+<label for="materiau">Matériau :</label>
+<input list="materiaux" id="materiau" name="materiau">
+<datalist id="materiaux">
+<option value="Acier">
+<option value="Béton">
+<option value="Aluminium">
+</datalist><br>
+
+<input type="submit" value="Rechercher">
+
+</form>
+
+<!-- Adresse attendue : recherche.php?q=pont14&materiau=Acier -->
+<!-- Après test, l'adresse apparaît dans la barre du navigateur. -->
+
+<h2>Fiche d'essai</h2>
+
+<form action="essai.php" method="post" enctype="multipart/form-data">
+
+<label for="charge">Charge :</label>
+<input type="number" id="charge" name="charge" min="0" max="64" step="0.5"><br>
+
+<label for="vibration">Vibration :</label>
+<input type="range" id="vibration" name="vibration" min="0" max="100"><br>
+
+<label for="couleur">Couleur :</label>
+<input type="color" id="couleur" name="couleur"><br>
+
+<label for="plan">Plan :</label>
+<input type="url" id="plan" name="plan"><br>
+
+<label for="rapport">Rapport :</label>
+<input type="file" id="rapport" name="rapport"><br>
+
+<label for="debut">Début :</label>
+<input type="datetime-local" id="debut" name="debut" required><br>
+
+<label for="pause">Pause :</label>
+<input type="time" id="pause" name="pause"><br>
+
+<label for="livraison">Livraison :</label>
+<input type="week" id="livraison" name="livraison"><br>
+
+<label for="revision">Révision :</label>
+<input type="month" id="revision" name="revision"><br>
+
+Capteurs :
+<input type="checkbox" id="pression" name="capteurs" value="Pression">
+<label for="pression">Pression</label>
+
+<input type="checkbox" id="temperature" name="capteurs" value="Température">
+<label for="temperature">Température</label>
+
+<input type="checkbox" id="vent" name="capteurs" value="Vent">
+<label for="vent">Vent</label>
+
+<input type="checkbox" id="humidite" name="capteurs" value="Humidité">
+<label for="humidite">Humidité</label><br>
+
+<input type="submit" value="Envoyer">
+<input type="reset" value="Effacer">
+
+</form>
+</body>
+</html>
 </body>
 </html>
